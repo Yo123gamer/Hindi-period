@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindi Project Download</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9933, #ffffff, #138808);
+            overflow: hidden;
+        }
+        .box {
+            background: rgba(255,255,255,0.92);
+            padding: 35px 25px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            animation: appear 1.2s ease;
+        }
+        h1 { color: #333; margin-bottom: 10px; }
+        p { color: #555; font-size: 17px; }
+        button {
+            margin-top: 20px;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff6600, #138808);
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        button:hover { transform: scale(1.08); }
+        .made { margin-top: 25px; font-size: 14px; color: #777; }
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🇮🇳 हिंदी प्रोजेक्ट 🇮🇳</h1>
+        <p>Click the button below to download the Hindi Project image.</p>
+        <button onclick="downloadImage()">📥 Download Image</button>
+        <div class="made">Made by Mohd Arshan ✨</div>
+    </div>
+
+    <script>
+        function downloadImage() {
+            const link = document.createElement("a");
+            link.href = "IMG-20260723-WA0001.jpg";
+            link.download = "Hindi-Project.jpg";
+            link.click();
+        }
+
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        const notes = [
+            [261.63, 0.0], [329.63, 0.25], [392.00, 0.5],
+            [523.25, 0.75], [392.00, 1.0], [329.63, 1.25],
+            [261.63, 1.5]
+        ];
+
+        function playTune() {
+            if (audioCtx.state === "suspended") audioCtx.resume();
+
+            notes.forEach(([frequency, time]) => {
+                const oscillator = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                oscillator.type = "sine";
+                oscillator.frequency.value = frequency;
+
+                gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + time);
+                gain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + time + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + time + 0.23);
+
+                oscillator.connect(gain);
+                gain.connect(audioCtx.destination);
+                oscillator.start(audioCtx.currentTime + time);
+                oscillator.stop(audioCtx.currentTime + time + 0.25);
+            });
+        }
+
+        window.addEventListener("load", playTune);
+
+        document.body.addEventListener("click", () => {
+            if (audioCtx.state === "suspended") audioCtx.resume();
+        }, { once: true });
+    </script>
+</body>
+</html>
